@@ -1,9 +1,14 @@
 import React from 'react';
+import Skider from '../Components/Slider/Skider';
+import LatestBook from '../Components/LatestBooks/LatestBook';
+import Customer from '../Components/Customer/Customer';
 
 const Home = () => {
     return (
         <div>
-            <h1>hello</h1>
+           <Skider></Skider>
+           <LatestBook></LatestBook>
+           <Customer></Customer>
         </div>
     );
 };
