@@ -6,3 +6,11 @@
     @apply bg-gradient-to-r bg-clip-text  text-transparent 
            from-indigo-500 from-10% via-sky-500 via-30% to-emerald-500 to-90%;
 }
+
+.buttion-style{
+    @apply border-0 cursor-pointer text-white font-medium sm:text-xl bg-gradient-to-r from-indigo-500 from-10% via-sky-500 via-30% to-emerald-500 to-90% hover:opacity-90 transition-all
+}
+
+
+
+ /* className="btn border-0 cursor-pointer text-white font-medium text-xl bg-gradient-to-r from-indigo-500 from-10% via-sky-500 via-30% to-emerald-500 to-90% hover:opacity-90 transition-all" */

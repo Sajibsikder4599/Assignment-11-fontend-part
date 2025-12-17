@@ -3,12 +3,19 @@ import { NavLink } from 'react-router';
 import logo from "./../.././assets/Gemini_Generated_Image_jm2j7tjm2j7tjm2j.png"
 
 import photo from "./../.././assets/png-clipart-computer-icons-avatar-icon-design-avatar-heroes-computer-wallpaper-thumbnail.png"
-
+import useAuth from '../useAuth/useAuth';
 
 
 
 
 const Navbar = () => {
+
+const {user,loaading} = useAuth() || {};
+
+
+if(loaading)return <p>loading...</p>
+
+
 
 const [theme,setTheme] = useState(localStorage.getItem("theme") || "light")
 
@@ -24,6 +31,9 @@ const handkeTheme = (checked) => {
 setTheme(checked ? "dark" : "light")
 
 };
+
+
+
 
 
 
@@ -55,7 +65,7 @@ setTheme(checked ? "dark" : "light")
               </div>
               <ul
                 tabIndex="-1"
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow z-10"
               >
                 <li>
                   <NavLink
@@ -84,12 +94,23 @@ setTheme(checked ? "dark" : "light")
                   </NavLink>
                 </li>
 
+              
+                  <li>
+                    <NavLink
+                      to={"/login"}
+                      className="text-gradiant sm:font-bold sm:text-xl text-sm font-semibold"
+                    >
+                      Login
+                    </NavLink>
+                  </li>
+               
+
                 <li>
                   <NavLink
-                    to={"/login"}
+                    to={"/register"}
                     className="text-gradiant sm:font-bold sm:text-xl text-sm font-semibold"
                   >
-                    Login
+                    Register
                   </NavLink>
                 </li>
                 <div className="ml-2 mt-1">
@@ -157,30 +178,59 @@ setTheme(checked ? "dark" : "light")
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">
               <li>
-                <a>Item 1</a>
+                <NavLink
+                  to={"/"}
+                  className="text-gradiant sm:font-bold sm:text-xl text-sm font-semibold"
+                >
+                  Home
+                </NavLink>
               </li>
+
               <li>
-                <details>
-                  <summary>Parent</summary>
-                  <ul className="p-2 bg-base-100 w-40 z-1">
-                    <li>
-                      <a>Submenu 1</a>
-                    </li>
-                    <li>
-                      <a>Submenu 2</a>
-                    </li>
-                  </ul>
-                </details>
+                <NavLink
+                  to={"/books"}
+                  className="text-gradiant sm:font-bold sm:text-xl text-sm font-semibold"
+                >
+                  Books
+                </NavLink>
               </li>
+
               <li>
-                <a>Item 3</a>
+                <NavLink
+                  to={"/dashboard"}
+                  className="text-gradiant sm:font-bold sm:text-xl text-sm font-semibold"
+                >
+                  Dashboard
+                </NavLink>
+              </li>
+
+                <li>
+                  <NavLink
+                    to={"/login"}
+                    className="text-gradiant sm:font-bold sm:text-xl text-sm font-semibold"
+                  >
+                    Login
+                  </NavLink>
+                </li>
+         
+              <li>
+                <NavLink
+                  to={"/register"}
+                  className="text-gradiant sm:font-bold sm:text-xl text-sm font-semibold"
+                >
+                  Register
+                </NavLink>
               </li>
             </ul>
           </div>
           <div className="navbar-end">
             <div className="w-10 h-10 ">
               {" "}
-              <img className="rounded-full" src={photo} alt="" />
+              <img
+                className="rounded-full"
+                src={user ? user?.photoURL : photo}
+                referrerPolicy="no-referrer"
+              />
             </div>
           </div>
         </div>
