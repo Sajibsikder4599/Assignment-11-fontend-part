@@ -1,9 +1,16 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { FaHandshake } from "react-icons/fa";
 import { MdOutlineVerified, MdMoreTime } from "react-icons/md";
 import { CiDeliveryTruck } from "react-icons/ci";
 import Testimonial from "../TestMonial/TestMonial";
+
+import AOS from "aos";
+import "aos/dist/aos.css";
 const Customer = () => {
+
+  useEffect(() => {
+    AOS.init();
+  }, []);
   return (
     //  className='grid sm:grid-cols-3 grid-cols-1'
     <div className="w-10/12 mx-auto ">
@@ -14,7 +21,12 @@ const Customer = () => {
         </strong>{" "}
       </p>
       <div className="grid sm:grid-cols-3 gap-8 grid-cols-1">
-        <div className="card bg-base-100  shadow-sm my-10">
+        <div
+          data-aos="fade-down"
+          data-aos-easing="linear"
+          data-aos-duration="2500"
+          className="card bg-base-100  shadow-sm my-10"
+        >
           <figure className="pt-5">
             <p className="bg-emerald-100 p-10 rounded-full">
               <CiDeliveryTruck className="text-6xl text-emerald-300" />
@@ -31,7 +43,12 @@ const Customer = () => {
           </div>
         </div>
 
-        <div className="card bg-base-100  shadow-sm my-10">
+        <div
+          data-aos="zoom-in"
+          data-aos-easing="linear"
+          data-aos-duration="2500"
+          className="card bg-base-100  shadow-sm my-10"
+        >
           <figure className="pt-5">
             <p className="bg-emerald-100 p-10 rounded-full">
               <MdOutlineVerified className="text-6xl text-emerald-300" />
@@ -44,7 +61,12 @@ const Customer = () => {
           </div>
         </div>
 
-        <div className="card bg-base-100 shadow-sm my-10">
+        <div
+          data-aos="fade-up"
+          data-aos-easing="linear"
+          data-aos-duration="2500"
+          className="card bg-base-100 shadow-sm my-10"
+        >
           <figure className="pt-5">
             <p className="bg-emerald-100 p-10 rounded-full">
               <MdMoreTime className="text-6xl text-emerald-300" />
@@ -65,7 +87,7 @@ const Customer = () => {
             Testimonials
           </strong>{" "}
         </p>
-       <Testimonial></Testimonial>
+        <Testimonial></Testimonial>
       </div>
     </div>
   );

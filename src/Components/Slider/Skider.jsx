@@ -46,7 +46,7 @@ const onAutoplayTimeLeft = (s, time, progress) => {
            navigation={true}
            modules={[Autoplay, Pagination, Navigation]}
            onAutoplayTimeLeft={onAutoplayTimeLeft}
-           className="mySwiper h-[500px] bg-gradient-to-r from-indigo-500 from-10% via-sky-500 via-30% to-emerald-500 to-90% "
+           className="mySwiper h-[500px] bg-gradient-to-r from-indigo-200 from-10% via-sky-200 via-30% to-emerald-200 to-90% "
          >
            <SwiperSlide>
              <div className="flex px-12 py-5 h-full">
@@ -54,13 +54,18 @@ const onAutoplayTimeLeft = (s, time, progress) => {
                  <h3 className="text-white font-bold text-2xl py-2">
                    Embark on a Epic Quest
                  </h3>
-                 <p className="my-5">
+                 <p className="my-5 w-full text-center">
                    "Step into worlds beyond imagination. From ancient mysteries
                    to magical realms, discover tales of bravery and wonder that
                    will keep you turning pages all night long. Your journey
                    begins here!"
                  </p>
-                 <NavLink className="btn px-7 text-xl ">All Books</NavLink>
+                 <NavLink
+                   to="/books"
+                   className="btn px-7 text-xl buttion-style "
+                 >
+                   All Books
+                 </NavLink>
                </div>
                <div>
                  <img src={Slider1} alt="" />
@@ -74,12 +79,17 @@ const onAutoplayTimeLeft = (s, time, progress) => {
                  <h3 className="text-white font-bold text-2xl py-2">
                    Timeless Tales of the Heart
                  </h3>
-                 <p className="my-5">
+                 <p className="my-5 w-full">
                    "Lose yourself in the beauty of classic literature and
                    soulful romances. Discover stories that have touched hearts
                    for generations."
                  </p>
-                 <NavLink className="btn px-7 text-xl ">All Books</NavLink>
+                 <NavLink
+                   to="/books"
+                   className="btn px-7 text-xl buttion-style "
+                 >
+                   All Books
+                 </NavLink>
                </div>
                <div>
                  <img src={Slider2} alt="" />
@@ -92,12 +102,17 @@ const onAutoplayTimeLeft = (s, time, progress) => {
                  <h3 className="text-white font-bold text-2xl py-2">
                    Fuel Your Curiosity
                  </h3>
-                 <p className="my-5">
+                 <p className="my-5 w-full">
                    "Expand your horizons with our selection of biographies,
                    history, and self-growth books. Knowledge is the ultimate
                    power—start building yours."
                  </p>
-                 <NavLink className="btn px-7 text-xl ">All Books</NavLink>
+                 <NavLink
+                   to="/books"
+                   className="btn px-7 text-xl buttion-style "
+                 >
+                   All Books
+                 </NavLink>
                </div>
                <div>
                  <img src={Slider3} alt="" />

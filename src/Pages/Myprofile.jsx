@@ -101,7 +101,7 @@ console.log(userData)
                <div className=" w-50 h-50 border rounded-full">
                  <img
                    referrerPolicy="no-referrer"
-                   className="w-full  rounded-full  bg-amber-100"
+                   className="w-full h-full rounded-full object-cover border-2 border-amber-200 shadow-md bg-amber-100"
                    src={user?.photoURL}
                  />
                </div>
@@ -167,3 +167,5 @@ console.log(userData)
 };
 
 export default Myprofile;
+
+// AdminProfile

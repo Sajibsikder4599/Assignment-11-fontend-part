@@ -20,7 +20,8 @@ import AdminProfile from "../Pages/AdminProfile";
 import BookEditPage from "../Pages/BookEditPage";
 import Statistis from "../Pages/Statistis";
 import IndexTrueRoute from "./IndexTrueRoute";
-
+import SucessPayment from "../Pages/SucessPayment"
+import axios from "axios";
 
 
 
@@ -28,9 +29,6 @@ import IndexTrueRoute from "./IndexTrueRoute";
 
 
 export const router = createBrowserRouter([
-
-
-  
   {
     path: "/",
     element: <MainLayOut></MainLayOut>,
@@ -38,15 +36,23 @@ export const router = createBrowserRouter([
       {
         path: "/",
         element: <Home></Home>,
+        // loader :  ()=>fetch("/ServiceCenter.json").then(res=>res.json())
       },
       {
         index: true,
         element: <Home></Home>,
       },
 
+      // payment-success
+
       {
         path: "/login",
         element: <Login></Login>,
+      },
+
+      {
+        path: "/payment-success",
+        element: <SucessPayment></SucessPayment>,
       },
 
       {
@@ -59,7 +65,7 @@ export const router = createBrowserRouter([
       },
 
       {
-        path: "/book-details",
+        path: "/book-details/:id",
         element: <Details></Details>,
       },
     ],
@@ -111,7 +117,7 @@ export const router = createBrowserRouter([
       },
 
       {
-       index:true,
+        index: true,
         element: <IndexTrueRoute></IndexTrueRoute>,
       },
 

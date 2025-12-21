@@ -83,7 +83,7 @@ const handleLogOut = () => {
 
           {/* laynrian */}
 
-          {role === "libarian" && (
+          {role === "librarian" && (
             <div>
               <li>
                 <NavLink
@@ -95,6 +95,8 @@ const handleLogOut = () => {
                 </NavLink>
               </li>
 
+              {/* /dashboard/orders */}
+
               <li>
                 <NavLink
                   to="/dashboard/mybooks"
@@ -104,12 +106,22 @@ const handleLogOut = () => {
                   My Books
                 </NavLink>
               </li>
+
+              <li>
+                <NavLink
+                  to="/dashboard/orders"
+                  className="font-bold text-gradiant text-xl"
+                >
+                  <FaBook className="inline-block text-blue-400 mr-2 text-xl" />
+                  All Orders
+                </NavLink>
+              </li>
             </div>
           )}
 
           {/* common filed */}
 
-          {(role === "admin" || role === "libaeian") && (
+          {(role === "admin" || role === "librarian") && (
             <div>
               <li>
                 <NavLink

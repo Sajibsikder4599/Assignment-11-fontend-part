@@ -3,54 +3,113 @@
 import Swal from "sweetalert2";
 import photo from "../assets/Gemini_Generated_Image_jm2j7tjm2j7tjm2j.png"
 import { useForm } from "react-hook-form";
+import { useParams } from "react-router";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import useAuth from "../Components/useAuth/useAuth";
 
 const Details = () => {
  
 
-  
+const {user} = useAuth()
 
+
+  const {id }= useParams()
+console.log(id)
   const date = new Date();
   const onlyDate = date.toLocaleDateString();
+
+
+ const [MyBook, setMyBook] = useState();
+ const [insertedId, SetInsertedId] = useState();
+ useEffect(() => {
+   const allBook = async () => {
+     const result = await axios(
+       `${import.meta.env.VITE_URL}/book-details/${id}`
+     );
+
+     setMyBook(result?.data);
+     // setModify(!modfy);
+
+     console.log(result);
+   };
+
+   allBook();
+ }, [id, insertedId]);
+
+
+
+console.log(MyBook)
 
 const {
   register,
   handleSubmit,
+  reset,
   formState: { errors },
 } = useForm();
 
 const onSubmit = async(data) => {
   console.log(data);
  
-//   const name = data.name;
-//   const email= data.email;
-//  const number = data.number
+
+
+const orderData = {
+  bookId: id,
+  bookName: MyBook?.bookName,
+  bookPrice: MyBook?.bookPrice,
+  userName: user?.displayName,
+  userEmail: user?.email,
+
+  librarianEmail: user?.email,
+  customerNumber: data.number,
+  customerAddress: data.adress,
+  orderDate: onlyDate,
+  Payment: "Unpaid",
+  status: "Pending",
+};
 
 
 
-// const updateData = {
-//   displayName: name,
-//   photoURL: imageUrl,
-// };
 
-//  Swal.fire({
-//    position: "top-end",
-//    icon: "success",
-//    title: "Registration Successfull",
-//    showConfirmButton: false,
-//    timer: 3000,
-//  });
+try{
+  const result = await axios.post(
+    `${import.meta.env.VITE_URL}/all-orders`,
+    orderData
+  );
+SetInsertedId(result.data.insertedId);
+  console.log();
 
-  
-
-      
-
-      
+   Swal.fire({
+     position: "top-end",
+     icon: "success",
+     title: "Place Oder  Successfull",
+     showConfirmButton: false,
+     timer: 3000,
+   });
 
 
+   reset();
+   document.getElementById("my_modal_5").close();
 
-       
-     
-     
+
+
+
+ 
+
+
+}catch(error){
+  console.log(error)
+
+     Swal.fire({
+       position: "top-end",
+       icon: "error",
+       title: "Place Oder  Not Successfull",
+       showConfirmButton: false,
+       timer: 3000,
+     });
+
+}
+
 };
 
 
@@ -127,15 +186,33 @@ const onSubmit = async(data) => {
       </div>
       <div className="card bg-base-100  shadow-sm">
         <figure>
-          <img src={photo} alt="Shoes" />
+          <img src={MyBook?.bookImage} alt="Shoes" />
         </figure>
         <div className="card-body">
-          <h2 className="card-title text-emerald-700">Book Name : fuel</h2>
-          <p className="text-emerald-300">hello my frenf ourew book</p>
-          <p className="font-bold text-emerald-500">Provider : Sajib</p>
-          <p className="font-bold text-emerald-500">Price : </p>
+          <h2 className="card-title text-emerald-700">
+            Book Name : {MyBook?.bookName}
+          </h2>
+          <p className="text-emerald-300">
+            Ecvellent for Every Readers.So you must read this book
+          </p>
+          <p className="font-bold text-emerald-500">
+            Author : {MyBook?.bookAuthor}
+          </p>
+          <p className="font-bold text-emerald-500">
+            Price : ${MyBook?.bookPrice}{" "}
+          </p>
 
-          <p className="font-bold text-emerald-500"> Status : not </p>
+          <p className="font-bold text-emerald-500 inline-flex mr-2">
+            {" "}
+            Status :{" "}
+            {insertedId ? <p className="text-yellow-400">Pending</p> : ""}{" "}
+          </p>
+
+          <p className="font-bold text-emerald-500 inline-flex mr-2">
+            {" "}
+            Payment :{" "}
+            {insertedId ? <p className="text-red-400 ">Unpaid</p> : ""}{" "}
+          </p>
 
           <div className="card-actions justify-end">
             {/* Open the modal using document.getElementById('ID').showModal() method */}
@@ -157,11 +234,12 @@ const onSubmit = async(data) => {
                   <form action=""></form>
                 </p>
                 <div className="">
-                  <form method="dialog">
+                  <form method="dialog" onSubmit={handleSubmit(onSubmit)}>
                     <div>
                       <label className="label mr-5 ">Name</label>
                       <input
                         readOnly
+                        value={user?.displayName}
                         type="name"
                         {...register("name", { maxLength: 20 })}
                         className="input mb-2"
@@ -171,6 +249,8 @@ const onSubmit = async(data) => {
                       <br></br>
                       <label className="label mr-6 ">Email</label>
                       <input
+                        readOnly
+                        value={user?.email}
                         type="email"
                         {...register("email", {
                           maxLength: 20,
@@ -204,14 +284,16 @@ const onSubmit = async(data) => {
 
                     <div className="flex justify-between mt-8">
                       <button
-                        onClick={handleSubmit(onSubmit)}
+                        type="submit"
                         className="btn outline-0 cursor-pointer buttion-style"
                       >
                         Place To Order
                       </button>
                       <button
-                        
-                        
+                        type="button"
+                        onClick={() =>
+                          document.getElementById("my_modal_5").close()
+                        }
                         className="btn outline-0 cursor-pointer ml-2 buttion-style"
                       >
                         Cancel
