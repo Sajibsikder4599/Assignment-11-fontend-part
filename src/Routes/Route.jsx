@@ -22,6 +22,8 @@ import Statistis from "../Pages/Statistis";
 import IndexTrueRoute from "./IndexTrueRoute";
 import SucessPayment from "../Pages/SucessPayment"
 import axios from "axios";
+import PrivateRoute from "./PrivateRoute";
+import AdminRoute from "./AdminRoute";
 
 
 
@@ -52,7 +54,11 @@ export const router = createBrowserRouter([
 
       {
         path: "/payment-success",
-        element: <SucessPayment></SucessPayment>,
+        element: (
+          <PrivateRoute>
+            <SucessPayment></SucessPayment>
+          </PrivateRoute>
+        ),
       },
 
       {
@@ -66,59 +72,106 @@ export const router = createBrowserRouter([
 
       {
         path: "/book-details/:id",
-        element: <Details></Details>,
+        element: (
+          <PrivateRoute>
+            <Details></Details>
+          </PrivateRoute>
+        ),
       },
     ],
   },
 
   {
     path: "/dashboard",
-    element: <DashboardLayout></DashboardLayout>,
+    element: (
+      <PrivateRoute>
+        <DashboardLayout></DashboardLayout>
+      </PrivateRoute>
+    ),
 
     children: [
       {
         path: "/dashboard/my-orders",
-        element: <MyOrders></MyOrders>,
+        element: (
+          <PrivateRoute>
+            <MyOrders></MyOrders>
+          </PrivateRoute>
+        ),
       },
 
       {
         path: "/dashboard/my-profile",
-        element: <Myprofile></Myprofile>,
+        element: (
+          <PrivateRoute>
+            {" "}
+            <Myprofile></Myprofile>
+          </PrivateRoute>
+        ),
       },
 
       {
         path: "/dashboard/invoice",
-        element: <Invoices></Invoices>,
+        element: (
+          <PrivateRoute>
+            <Invoices></Invoices>
+          </PrivateRoute>
+        ),
       },
 
       // libarian
       {
         path: "/dashboard/addbook",
-        element: <AddBook></AddBook>,
+        element: (
+          <PrivateRoute>
+            <AddBook></AddBook>
+          </PrivateRoute>
+        ),
       },
 
       {
         path: "/dashboard/mybooks",
-        element: <MyBook></MyBook>,
+        element: (
+          <PrivateRoute>
+            <MyBook></MyBook>
+          </PrivateRoute>
+        ),
       },
 
       {
         path: "/dashboard/orders",
-        element: <Orders></Orders>,
+        element: (
+          <PrivateRoute>
+            <Orders></Orders>
+          </PrivateRoute>
+        ),
       },
       {
         path: "/dashboard/mybooks/:id",
-        element: <BookEditPage></BookEditPage>,
+        element: (
+          <PrivateRoute>
+            {" "}
+            <BookEditPage></BookEditPage>
+          </PrivateRoute>
+        ),
       },
 
       {
         path: "/dashboard/statistics",
-        element: <Statistis></Statistis>,
+        element: (
+          <PrivateRoute>
+            {" "}
+            <Statistis></Statistis>
+          </PrivateRoute>
+        ),
       },
 
       {
         index: true,
-        element: <IndexTrueRoute></IndexTrueRoute>,
+        element: (
+          <PrivateRoute>
+            <IndexTrueRoute></IndexTrueRoute>
+          </PrivateRoute>
+        ),
       },
 
       // /dashboard/mybooks
@@ -126,17 +179,37 @@ export const router = createBrowserRouter([
 
       {
         path: "/dashboard/allusers",
-        element: <AllUsers></AllUsers>,
+        element: (
+          <PrivateRoute>
+            {" "}
+            <AdminRoute>
+              <AllUsers></AllUsers>
+            </AdminRoute>
+          </PrivateRoute>
+        ),
       },
 
       {
         path: "/dashboard/managebook",
-        element: <ManageBook></ManageBook>,
+        element: (
+          <PrivateRoute>
+            <AdminRoute>
+              {" "}
+              <ManageBook></ManageBook>
+            </AdminRoute>
+          </PrivateRoute>
+        ),
       },
 
       {
         path: "/dashboard/adminprofile",
-        element: <AdminProfile></AdminProfile>,
+        element: (
+          <PrivateRoute>
+            <AdminRoute>
+              <AdminProfile></AdminProfile>
+            </AdminRoute>
+          </PrivateRoute>
+        ),
       },
     ],
   },

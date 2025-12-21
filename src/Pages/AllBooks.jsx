@@ -20,7 +20,9 @@ const {user,loading}  = useAuth()
     const allBook = async () => {
       const result = await axios(`${import.meta.env.VITE_URL}/all-books`);
 
-      setAllMyBooks(result?.data);
+const filter = result?.data.filter(publish=>publish.status ==="publish")
+
+      setAllMyBooks(filter);
       // setModify(!modfy);
     };
 
@@ -49,9 +51,9 @@ const {user,loading}  = useAuth()
         >
           {allMyBooks?.map((book) => (
             <div className="card bg-base-100 hover:bg-gray-300 hover:scale-[1.10] transition-all duration-300  shadow-sm ">
-              <figure className="p-5 h-60">
+              <figure className="p-5 z-10">
                 <img
-                  className="w-full h-64 object-cover rounded-t-lg shadow-sm"
+                  className="w-full  object-cover rounded-t-lg shadow-sm"
                   src={book.bookImage}
                 />
               </figure>

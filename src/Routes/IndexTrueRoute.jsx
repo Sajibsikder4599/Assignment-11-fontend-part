@@ -10,15 +10,14 @@ if (isPending) return <p>loading..</p>;
 
 
 
-const role = data.data.role
+const role = data?.data?.role
 
 
 
-if(role==="admin" || role === "libarian"){
-    return <Statistis></Statistis>
-}else
-{
- return <MyOrders></MyOrders>;
+if (role === "admin" || role === "librarian") {
+  return <Statistis></Statistis>;
+} else {
+  return <MyOrders></MyOrders>;
 }
 
 
