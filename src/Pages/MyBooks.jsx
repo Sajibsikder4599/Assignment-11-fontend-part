@@ -25,10 +25,10 @@ allBook()
 
 
 const handleUnPublish= async(id)=>{
-console.log("click",id);
+
 const result = await axios.patch(`${import.meta.env.VITE_URL}/unpublish/${id}`);
 
-console.log(result?.data?.modifiedCount);
+
 setModify(result?.data?.modifiedCount);
 }
 

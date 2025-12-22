@@ -39,7 +39,7 @@ const bookPrice = data.bookPrice;
   const imageUrl = await imageLink(bookPhoto);
 
 
-console.log(data)
+
 
 
   const BookData = {
@@ -58,7 +58,7 @@ const result = await axios.post(
   BookData
 );
 
-console.log(result)
+
 
   reset();
 
@@ -73,7 +73,7 @@ console.log(result)
 } catch (error) {
   const errorCode = error.code;
   const errorMessage = error.message;
-  console.log(error);
+  
   Swal.fire({
     position: "top-end",
     icon: "error",

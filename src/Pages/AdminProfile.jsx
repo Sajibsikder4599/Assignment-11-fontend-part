@@ -33,8 +33,7 @@ const AdminProfile = () => {
         imageUrl,
       };
 
-      console.log(userData);
-
+ 
       const updateData = {
         displayName: name,
         photoURL: imageUrl,
@@ -58,7 +57,7 @@ const AdminProfile = () => {
     } catch (error) {
       const errorCode = error.code;
       const errorMessage = error.message;
-      console.log(error);
+    
       Swal.fire({
         position: "top-end",
         icon: "error",

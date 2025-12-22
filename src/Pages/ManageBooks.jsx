@@ -19,36 +19,36 @@ const ManageBooks = () => {
     allBook();
   }, [modfy]);
 
-console.log(allMyBooks)
+
 
   const handleUnPublish = async (id) => {
-    console.log("click", id);
+  
     const result = await axios.patch(
       `${import.meta.env.VITE_URL}/publish/${id}`
     );
 
-    console.log(result)
+ 
     setModify(!modfy);
   };
 
 
  const handlePublish = async(id) =>{
- console.log("click", id);
+ 
     const result = await axios.patch(
       `${import.meta.env.VITE_URL}/unpublish/${id}`
     );
 
-    console.log(result)
+ 
     setModify(!modfy);
  } 
 
  const handleDelete = async (id) => {
-   console.log("click", id);
+
    const result = await axios.delete(
      `${import.meta.env.VITE_URL}/delete/${id}`
    );
 
-   console.log(result);
+
    setModify(!modfy);
  }; 
 

@@ -62,7 +62,7 @@ try {
   setUser(user);
 
   const userSaveData = userSave(userData);
-  console.log(userSaveData);
+
 
   reset();
   navigate("/");
@@ -76,8 +76,7 @@ try {
   });
 } catch (error) {
   const errorCode = error.code;
-  const errorMessage = error.message;
-  console.log(error);
+ 
   Swal.fire({
     position: "top-end",
     icon: "error",

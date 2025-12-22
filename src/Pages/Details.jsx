@@ -15,7 +15,7 @@ const {user} = useAuth()
 
 
   const {id }= useParams()
-console.log(id)
+
   const date = new Date();
   const onlyDate = date.toLocaleDateString();
 
@@ -31,7 +31,7 @@ console.log(id)
      setMyBook(result?.data);
      // setModify(!modfy);
 
-     console.log(result);
+  
    };
 
    allBook();
@@ -39,7 +39,7 @@ console.log(id)
 
 
 
-console.log(MyBook)
+
 
 const {
   register,
@@ -49,7 +49,7 @@ const {
 } = useForm();
 
 const onSubmit = async(data) => {
-  console.log(data);
+
  
 
 
@@ -74,7 +74,7 @@ try{
     orderData
   );
 SetInsertedId(result.data.insertedId);
-  console.log();
+
 
    Swal.fire({
      position: "top-end",
@@ -95,7 +95,7 @@ SetInsertedId(result.data.insertedId);
 
 
 }catch(error){
-  console.log(error)
+ 
 
      Swal.fire({
        position: "top-end",
@@ -134,7 +134,7 @@ try{
     addToList
   );
 SetInsertedId(result.data.insertedId);
-  console.log();
+
 
    Swal.fire({
      position: "top-end",
@@ -155,7 +155,7 @@ SetInsertedId(result.data.insertedId);
 
 
 }catch(error){
-  console.log(error)
+
 
      Swal.fire({
        position: "top-end",

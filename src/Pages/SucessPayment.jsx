@@ -17,7 +17,7 @@ useEffect(() => {
         `${import.meta.env.VITE_URL}/payment-success`,
         { sessionID }
       );
-      console.log(result.data); 
+
      setResponse(result.data);
     } catch (error) {
       console.error(error);
@@ -29,7 +29,7 @@ useEffect(() => {
   }
 }, [sessionID]);
 
-console.log(response)
+
 
 
     return (

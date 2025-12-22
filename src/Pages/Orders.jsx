@@ -26,7 +26,7 @@ useEffect(() => {
     const filter = result?.data.filter(
       (order) => order.librarianEmail == user?.email
     );
-    console.log(filter);
+  
 
     setAllMyOrders(filter);
     // setModify(!modfy);
@@ -37,7 +37,7 @@ useEffect(() => {
 
 
 
-console.log(allMyOrders)
+
 
 
 // const onSubmit = async (data) => {
@@ -80,7 +80,7 @@ console.log(allMyOrders)
 
 const handleStatusChange = async(value,id) => {
 
-console.log(value,id)
+
 
 
   const result = await axios.patch(
@@ -88,8 +88,8 @@ console.log(value,id)
     {  value }
   );
 
-  console.log(result);
-   console.log(id);
+
+ 
   setModify((prev) => !prev);
 
 
@@ -102,8 +102,7 @@ const handleCancle = async (id) => {
     `${import.meta.env.VITE_URL}/cancel-order-librarian/${id}`
   );
 
-  console.log(result);
-   console.log(id);
+  
   setModify((prev) => !prev);
 };
 

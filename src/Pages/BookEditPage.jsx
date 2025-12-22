@@ -38,7 +38,7 @@ const onSubmit = async (data) => {
     const bookPrice = data.bookPrice;
     const imageUrl = await imageLink(bookPhoto);
 
-    console.log(data);
+
 
     const BookData = {
       
@@ -56,7 +56,7 @@ const onSubmit = async (data) => {
       BookData
     );
 
-    console.log(result);
+
 
 
 
@@ -70,7 +70,7 @@ const onSubmit = async (data) => {
   } catch (error) {
     const errorCode = error.code;
     const errorMessage = error.message;
-    console.log(error);
+   
     Swal.fire({
       position: "top-end",
       icon: "error",

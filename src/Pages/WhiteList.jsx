@@ -17,11 +17,11 @@ useEffect(() => {
       `${import.meta.env.VITE_URL}/all-whiteList-books`
     );
 
-        console.log(result);
+       
     const filter = result?.data.filter(
       (order) => order.userEmail == user?.email
     );
-    console.log(filter);
+
 
     setAllMyBooks(filter);
     // setModify(!modfy);

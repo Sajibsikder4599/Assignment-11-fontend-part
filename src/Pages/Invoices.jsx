@@ -28,7 +28,7 @@ const Invoices = () => {
  }, [user?.email]);
 
 
-console.log(allMyInvoice)
+
 
      return (
        <div className="w-10/12 mx-auto mt-10">

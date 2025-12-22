@@ -41,7 +41,6 @@ try {
     
   };
 
-console.log(userData)
 
   const updateData = {
     displayName: name,
@@ -68,7 +67,7 @@ console.log(userData)
 } catch (error) {
   const errorCode = error.code;
   const errorMessage = error.message;
-  console.log(error);
+  
   Swal.fire({
     position: "top-end",
     icon: "error",

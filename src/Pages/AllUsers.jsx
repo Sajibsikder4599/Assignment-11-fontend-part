@@ -21,7 +21,7 @@ const {user} =   useAuth()
     allBook();
   }, [user?.email, modfy]);
 
-console.log(allMyUser)
+
 
 
 const makeAdmin =async(id)=>{
@@ -41,7 +41,7 @@ if (result.data.modifiedCount > 0) {
 
 
 
-console.log(result)
+
 
    }catch(error){
     console.log(error)
@@ -63,7 +63,7 @@ const makeLibarian = async (id) => {
    }
 
 
-    console.log(result);
+
   } catch (error) {
     console.log(error);
   }

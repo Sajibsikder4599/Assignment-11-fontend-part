@@ -82,7 +82,7 @@ const { user, setUser, userLogin, googleSignIn, loading, setLoading } =
 
 const onSubmit = async(data) => {
   
-  console.log(data)
+
 
 try {
 
@@ -93,7 +93,7 @@ const password = data.password;
  const userCredential = await  userLogin(email,password)
  const user = userCredential.user;
   setUser(user);
-console.log("hello")
+
   
     reset();
     navigate("/");
@@ -108,7 +108,7 @@ console.log("hello")
   } catch (error) {
     const errorCode = error.code;
     const errorMessage = error.message;
-    console.log(error);
+
     Swal.fire({
       position: "top-end",
       icon: "error",

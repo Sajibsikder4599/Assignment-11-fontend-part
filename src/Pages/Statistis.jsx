@@ -93,7 +93,7 @@ const Statistis = () => {
       const result = await axios(`${import.meta.env.VITE_URL}/all-orders`);
       setOrders(result.data);
 
-      console.log(result.data)
+ 
 
     const today = new Date();
     const savenDaysAgo = new Date();
@@ -169,7 +169,7 @@ return {
   }
 });
 
-console.log(totalRevenw);
+
 
 // /jjj
 const labels = Object.keys(countByDate);
@@ -193,7 +193,7 @@ const myData = labels.map((label,index)=>{
 // });
 
 
-console.log("last Week",lastWeekOrders)
+
 
 
   return (

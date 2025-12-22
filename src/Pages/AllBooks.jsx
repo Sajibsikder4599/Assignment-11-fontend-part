@@ -19,7 +19,7 @@ const {user,loading}  = useAuth()
   useEffect(() => {
     const allBook = async () => {
       const result = await axios(`${import.meta.env.VITE_URL}/all-books`);
-
+console.log(result)
 const filter = result?.data.filter(publish=>publish.status ==="publish")
 
       setAllMyBooks(filter);

@@ -19,7 +19,7 @@ const navigate = useNavigate()
       const filter = result?.data.filter(
         (order) => order.userEmail == user?.email
       );
-      console.log(filter);
+  
 
       setAllMyOrders(filter);
       // setModify(!modfy);
@@ -29,13 +29,13 @@ const navigate = useNavigate()
   }, [user?.email,modfy]);
 
 
-console.log(allMyOrders);
+
 
 
 const handlePayment =  async(id) =>{
 
    const result = await axios.get(`${import.meta.env.VITE_URL}/data-for-payment/${id}`);
-console.log(result.data)
+
 
 
 const paymentInfo = {
@@ -67,7 +67,6 @@ if (sessionResponse?.data?.url) {
 const handleCancle = async (id) =>{
 const result = await axios.patch(`${import.meta.env.VITE_URL}/cancle-order/${id}`);
 
-console.log(result)
 setModify((prev) => !prev);
 }
 

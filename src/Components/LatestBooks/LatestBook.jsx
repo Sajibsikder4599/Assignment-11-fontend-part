@@ -13,23 +13,39 @@ const LatestBook = () => {
   useEffect(() => {
     const allBook = async () => {
     
-      const result = await axios(
-        `${import.meta.env.VITE_URL}/all-cards`
-      );
+      // const result = await axios(
+      //   `https://bookcurrier-server.vercel.app/all-cards`
+      // );
+
+try {
+  const res = await axios.get(
+    "https://bookcurrier-server.vercel.app/all-cards"
+  );
 
 
-      const data = result?.data;
- const latestData =     data.sort((a,b)=>{
-      return  new Date(b.date) - new Date(a.date);
-      })
 
-      if(latestData){
+const data = res?.data;
+const latestData = data?.sort((a, b) => {
+  return new Date(b.date) - new Date(a.date);
+});
 
-const filter = latestData.filter(publish=>publish.status ==="publish"
+if (latestData) {
+  const filter = latestData.filter((publish) => publish.status === "publish");
+  setCards(filter);
+}
 
-)
-         setCards(filter);
-      }
+
+
+
+
+} catch (err) {
+  console.log(err.response?.status); 
+  console.log(err.message);
+}
+
+
+
+
      
     };
 
@@ -37,7 +53,7 @@ const filter = latestData.filter(publish=>publish.status ==="publish"
   }, []);
 
 
-console.log(cards)
+
      return (
        <div className="my-10 w-10/12 mx-auto">
          <p className="text-center font-bold text-4xl mb-10">
