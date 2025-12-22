@@ -5,6 +5,7 @@ import useAuthUserRole from "../Components/authUserRole/useAuthUserRole";
 import { useForm } from "react-hook-form";
 import Swal from "sweetalert2";
 import { imageLink } from "../Components/Utils/Utils";
+import Spiner from "../Components/Spiner/Spiner";
 const AdminProfile = () => {
   const { user, loading, userRegister, setUser, userUpdate } = useAuth();
 
@@ -17,7 +18,7 @@ const AdminProfile = () => {
 
   const data = useAuthUserRole();
 
-  if (loading) return <p>loading</p>;
+  if (isPending) return <Spiner></Spiner>;
 
   const onSubmit = async (data) => {
     try {

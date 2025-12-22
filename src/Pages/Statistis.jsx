@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { IoMdMenu } from "react-icons/io";
 import {
   BarChart,
   Bar,
@@ -196,7 +197,7 @@ console.log("last Week",lastWeekOrders)
 
 
   return (
-    <div>
+    <div className="w-11/12 mx-auto">
       <div className="mt-10">
         <div>
           <h1 className="text-gradiant font-bold my-2 text-center text-2xl">
@@ -209,7 +210,7 @@ console.log("last Week",lastWeekOrders)
                 width: "100%",
                 maxWidth: "700px",
                 height: "100%",
-                maxHeight: "70vh",
+                maxHeight: "65vh",
                 aspectRatio: 1.618,
               }}
               responsive

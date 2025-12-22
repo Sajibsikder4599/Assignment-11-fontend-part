@@ -16,20 +16,32 @@ import {
   FaWallet,
 } from "react-icons/fa";
 import DashBoadMenu from "../DashBoardMenu/DashBoadMenu";
+import useAuth from "../useAuth/useAuth";
+import Spiner from "../Spiner/Spiner";
 
 
 const DashboardLayout = () => {
 
+
+ const {user,loading} = useAuth()
+
+
+ 
+
 return (
   <div className="h-screen">
     <div className="sm:flex flex-col sm:flex-row h-full">
-      <div className="w-4/12 min-h-screen ">
+      <div className="sm:w-4/12 sm:min-h-screen ">
         <DashBoadMenu></DashBoadMenu>
       </div>
 
-      <div className="8/12  w-full">
-        <Outlet></Outlet>
-      </div>
+      {loading ? (
+       <Spiner></Spiner>
+      ) : (
+        <div className="8/12  w-full">
+          <Outlet></Outlet>
+        </div>
+      )}
 
       <div></div>
     </div>

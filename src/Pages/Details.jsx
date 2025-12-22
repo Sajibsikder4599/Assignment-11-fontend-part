@@ -60,10 +60,7 @@ const orderData = {
   userName: user?.displayName,
   userEmail: user?.email,
 
-  librarianEmail: user?.email,
-  customerNumber: data.number,
-  customerAddress: data.adress,
-  orderDate: onlyDate,
+ addToDate: onlyDate,
   Payment: "Unpaid",
   status: "Pending",
 };
@@ -113,66 +110,70 @@ SetInsertedId(result.data.insertedId);
 };
 
 
+const addToWhiteList = async() =>{
+  const addToList = {
+    bookId: id,
+    bookName: MyBook?.bookName,
+    bookPrice: MyBook?.bookPrice,
+    userName: user?.displayName,
+    userEmail: user?.email,
+    bookImage:MyBook.bookImage,
+
+    orderDate: onlyDate,
+    Payment: "Unpaid",
+    status: "Pending",
+  };
+  // /all-whiteList-books
 
 
-//   const bookingObject = {
-//     ...rest,
 
-//     ServiceId: data._id,
-//     userEmail: user.email,
-//     BookingDate: onlyDate,
-//   };
 
-//   console.log(bookingObject);
-//   useEffect(() => {
-//     fetch(`https://assignment-server-side-roan.vercel.app/details/${id}`)
-//       .then((res) => res.json())
-//       .then((data1) => {
-//         setDaata(data1);
+try{
+  const result = await axios.post(
+    `${import.meta.env.VITE_URL}/all-whiteList-books`,
+    addToList
+  );
+SetInsertedId(result.data.insertedId);
+  console.log();
 
-//         //  const bookingObject = {
-//         //    ...rest,
+   Swal.fire({
+     position: "top-end",
+     icon: "success",
+     title: "  Successfull",
+     showConfirmButton: false,
+     timer: 3000,
+   });
 
-//         //    ServiceId: data._id,
-//         //    userEmail: user.email,
-//         //    BookingDate: onlyDate,
-//         //  };
 
-//         //  setObj(bookingObject);
-//       });
-//   }, [id]);
+   reset();
+   document.getElementById("my_modal_5").close();
 
-//   // console.log(obj);
 
-//   const handleBooking = () => {
-//     fetch("https://assignment-server-side-roan.vercel.app/booking", {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//       body: JSON.stringify(bookingObject),
-//     })
-//       .then((res) => res.json())
-//       .then((data) => {
-//         Swal.fire({
-//           position: "top-end",
-//           icon: "success",
-//           title: "Booking  Successfull",
-//           showConfirmButton: false,
-//           timer: 3000,
-//         });
-//       })
-//       .catch((err) => {
-//         Swal.fire({
-//           position: "top-end",
-//           icon: "error",
-//           title: "Booking Not  Successfull",
-//           showConfirmButton: false,
-//           timer: 3000,
-//         });
-//       });
-//   };
-//   console.log(data);
+
+
+ 
+
+
+}catch(error){
+  console.log(error)
+
+     Swal.fire({
+       position: "top-end",
+       icon: "error",
+       title: " Not Successfull",
+       showConfirmButton: false,
+       timer: 3000,
+     });
+
+}
+
+
+
+
+
+
+
+}
 
   return (
     <div className="w-10/12 mx-auto my-5">
@@ -215,6 +216,12 @@ SetInsertedId(result.data.insertedId);
           </p>
 
           <div className="card-actions justify-end">
+            <button
+              className="btn outline-0 cursor-pointer buttion-style "
+              onClick={addToWhiteList}
+            >
+              Add to Whitelist
+            </button>
             {/* Open the modal using document.getElementById('ID').showModal() method */}
             <button
               className="btn outline-0 cursor-pointer buttion-style "

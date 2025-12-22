@@ -1,5 +1,9 @@
 // import { getAuth } from 'firebase/auth';
-import React from 'react';
+import { IoMdMenu } from "react-icons/io";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+import React, { useState } from 'react';
 import {
   FaHome,
   FaShoppingBag,
@@ -14,39 +18,61 @@ import {
   FaChartBar,
 } from "react-icons/fa";
 import { NavLink, useNavigate } from 'react-router';
+
 import { signOut } from "firebase/auth";
 import { auth } from '../../FireBase/Firebase';
 import useAuthUserRole from '../authUserRole/useAuthUserRole';
+import useAuth from '../useAuth/useAuth';
+import Spiner from "../Spiner/Spiner";
 
 const DashBoadMenu = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const [toggle, setToggle] = useState(false);
 
-  const {data,isPending}= useAuthUserRole();
-  if(isPending) return <p>loading...</p>
+  const { data, isPending } = useAuthUserRole();
+  if (isPending) return <Spiner></Spiner>;
 
-const role = data.data.role;
+  const role = data.data.role;
 
+  // aos
 
+  AOS.init({
+    mirror: true,
+    once: false,
+    easing: "ease-in-out",
+  });
 
+  const handleToggle = () => {
+    setToggle(!toggle);
+  };
 
-const handleLogOut = () => {
+  const handleLogOut = () => {
+    signOut(auth)
+      .then(() => {
+        // Sign-out successful.
 
+        navigate("/login");
+      })
+      .catch((error) => {
+        // An error happened.
+      });
+  };
 
-  signOut(auth)
-    .then(() => {
-      // Sign-out successful.
+  console.log(toggle);
 
-  navigate("/login")
-    })
-    .catch((error) => {
-      // An error happened.
-    });
-};
+  // ${
+  //               toggle ? "flex" : "hidden"
+  //       /dashboard/my-whitelist      } `}
 
-
-    return (
-      <div className="h-screen">
-        <ul className="menu bg-base-200 text-base-content min-h-full  p-4">
+  return (
+    <div>
+      <IoMdMenu
+        onClick={handleToggle}
+        className="bg-base-200 text-4xl ml-2 sm:hidden"
+      />
+      <div className={`h-screen ${toggle ? "flex" : "hidden"} sm:flex`}>
+        <ul className={`menu bg-base-200 text-base-content min-h-full  p-4 `}>
           {role === "customer" && (
             <div>
               <li>
@@ -66,6 +92,16 @@ const handleLogOut = () => {
                 >
                   <FaUserAlt className="inline-block text-blue-400 mr-2 text-xl" />
                   My Profile
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/dashboard/my-whitelist"
+                  className="font-bold text-gradiant text-xl"
+                >
+                  <FaUserAlt className="inline-block text-blue-400 mr-2 text-xl" />
+                  My WhiteList
                 </NavLink>
               </li>
 
@@ -173,9 +209,13 @@ const handleLogOut = () => {
             </div>
           )}
 
-          <div className="flex py-5 items-end h-50 ">
-            <div className="w-12 h-12 bg-amber-300 rounded-full">
-              {/* <img className="rounded-full"  alt="" /> */}
+          <div className="flex py-5 items-end  h-[calc(100vh-280px)]">
+            <div className="w-12 h-12  rounded-full">
+              <img
+                src={user?.photoURL}
+                className="w-full h-full rounded-full object-cover border-2 border-amber-200 shadow-md bg-amber-100"
+                alt=""
+              />
             </div>
             <div className=" ">
               <li>
@@ -191,7 +231,8 @@ const handleLogOut = () => {
           </div>
         </ul>
       </div>
-    );
+    </div>
+  );
 };
 
 export default DashBoadMenu;

@@ -2,11 +2,12 @@ import React from 'react';
 import useAuthUserRole from "../Components/authUserRole/useAuthUserRole";
 import Statistis from '../Pages/Statistis';
 import MyOrders from '../Pages/MyOrders';
+import Spiner from '../Components/Spiner/Spiner';
 const IndexTrueRoute = () => {
 
 const {data,isPending} = useAuthUserRole()
 
-if (isPending) return <p>loading..</p>;
+if (isPending) return <Spiner></Spiner>;
 
 
 

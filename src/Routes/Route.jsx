@@ -24,6 +24,9 @@ import SucessPayment from "../Pages/SucessPayment"
 import axios from "axios";
 import PrivateRoute from "./PrivateRoute";
 import AdminRoute from "./AdminRoute";
+import Error from "../Pages/Error";
+import Spiner from "../Components/Spiner/Spiner";
+import WhiteList from "../Pages/WhiteList";
 
 
 
@@ -34,6 +37,8 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayOut></MainLayOut>,
+    errorElement: <Error></Error>,
+    hydrateFallbackElement: <Spiner />,
     children: [
       {
         path: "/",
@@ -95,6 +100,15 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MyOrders></MyOrders>
+          </PrivateRoute>
+        ),
+      },
+
+      {
+        path: "/dashboard/my-whitelist",
+        element: (
+          <PrivateRoute>
+           <WhiteList></WhiteList>
           </PrivateRoute>
         ),
       },
